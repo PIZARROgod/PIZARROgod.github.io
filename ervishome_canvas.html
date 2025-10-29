@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SERVISHOME - Modelo Canvas Didáctico</title>
+
+    <script>
+        const INSTAGRAM_LINK = "https://www.instagram.com/servishomepe/";
+        const FACEBOOK_LINK = "https://www.facebook.com/share/1EdT6DJyWE/";
+    </script>
+    
+    <style>
+        :root {
+            --color-primary: #004a99; /* Azul principal */
+            --color-secondary: #ff7f00; /* Naranja de acento */
+            --color-text: #333;
+            --color-bg: #f7f7f7;
+            --color-block-bg: white;
+            --color-border: #ddd;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        h1, h2 {
+            color: var(--color-primary);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.1em;
+            margin-top: 0;
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 5px;
+            color: var(--color-secondary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Bloque de Descripción General */
+        #general-description {
+            background: var(--color-block-bg);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--color-primary);
+        }
+
+        /* Estilos del Modelo Canvas (Didáctico) */
+        .canvas-grid {
+            display: grid;
+            /* 5 columnas para replicar el layout visual del Canvas: 
+               Infraestructura (2) | Oferta (1) | Clientes (2) 
+            */
+            grid-template-columns: 1.5fr 1.5fr 2fr 1.5fr 1.5fr; 
+            grid-template-rows: repeat(2, minmax(200px, auto)) 150px; /* 3 filas: 2 para bloques altos, 1 para los de coste/ingreso */
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .block {
+            background: var(--color-block-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            padding: 15px;
+            overflow: hidden; /* Para manejar contenido extenso */
+            border: 1px solid var(--color-border);
+        }
+
+        .block ul {
+            padding-left: 20px;
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        /* Asignación de áreas para el layout didáctico del Canvas */
+        /* Primera Fila (parte superior) */
+        #block-kp { grid-area: 1 / 1 / 3 / 2; }    /* Socios Clave (Col 1, se extiende 2 filas) */
+        #block-ka { grid-area: 1 / 2 / 2 / 3; }    /* Actividades Clave (Col 2, Fila 1) */
+        #block-kr { grid-area: 2 / 2 / 3 / 3; }    /* Recursos Clave (Col 2, Fila 2) */
+        #block-vp { grid-area: 1 / 3 / 3 / 4; }    /* Propuesta de Valor (Col 3, se extiende 2 filas - CENTRO) */
+        #block-cr { grid-area: 1 / 4 / 2 / 5; }    /* Relaciones con Clientes (Col 4, Fila 1) */
+        #block-c { grid-area: 2 / 4 / 3 / 5; }     /* Canales (Col 4, Fila 2) */
+        #block-cseg { grid-area: 1 / 5 / 3 / 6; }  /* Segmentos de Clientes (Col 5, se extiende 2 filas) */
+
+        /* Segunda Fila (parte inferior - Finanzas) */
+        #block-cs { grid-area: 3 / 1 / 4 / 3; }    /* Estructura de Costes (Abajo Izquierda, span 2 columnas) */
+        #block-rs { grid-area: 3 / 4 / 5 / 6; }    /* Fuentes de Ingresos (Abajo Derecha, span 2 columnas) */
+        
+        /* Ajuste para dispositivos móviles (lo hace responsivo) */
+        @media (max-width: 1200px) {
+            .canvas-grid {
+                grid-template-columns: 1fr 1fr; /* 2 columnas en pantallas medianas */
+                grid-template-rows: auto;
+                height: auto;
+            }
+            /* En móvil, los bloques simplemente se apilan */
+            .block {
+                grid-area: auto !important; 
+            }
+        }
+        @media (max-width: 600px) {
+             .canvas-grid {
+                grid-template-columns: 1fr; /* 1 columna en pantallas pequeñas */
+            }
+        }
+
+        /* Estilos del pie de página para los enlaces editables */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            padding: 15px 0;
+            border-top: 1px solid var(--color-border);
+            color: #666;
+        }
+        .footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+        .footer a:hover {
+            color: var(--color-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SERVISHOME - Modelo de Negocio Canvas 🏠</h1>
+
+        <section id="general-description">
+            <h2>Descripción General del Negocio</h2>
+            <p>Aplicación de servicios a domicilio que ofrece en un solo lugar diferentes opciones: mudanza, plomería, electricidad, limpieza, compras y más. El usuario elige la categoría que necesita, compara opciones y solicita el servicio de forma rápida, segura y confiable, todo desde una plataforma única.</p>
+        </section>
+
+        <div class="canvas-grid">
+
+            <section class="block" id="block-kp">
+                <h2>Socios Clave (KP)</h2>
+                <ul>
+                    <li>Proveedores de servicios (electricistas, plomeros, etc.).</li>
+                    <li>Empresas de software.</li>
+                    <li>Estudio legal.</li>
+                    <li>Plataformas de pago online.</li>
+                    <li>Empresas de marketing digital.</li>
+                    <li>Aseguradoras para cubrir posibles daños durante la prestación del servicio.</li>
+                </ul>
+            </section>
+
+            <section class="block" id="block-ka">
+                <h2>Actividades Clave (KA)</h2>
+                <ul>
+                    <li>Desarrollo y mantenimiento de la aplicación y página web.</li>
+                    <li>Evaluar y validar la calidad, experiencia y confiabilidad de los trabajadores y empresas aliadas.</li>
+                    <li>Publicidad digital, redes sociales, promociones y alianzas para atraer nuevos clientes.</li>
+                </ul>
+            </section>
+
+            <section class="block" id="block-kr">
+                <h2>Recursos Claves (KR)</h2>
+                <ul>
+                    <li>Plataforma tecnológica segura (web y móvil).</li>
+                    <li>Equipo de soporte y desarrollo.</li>
+                    <li>Red de proveedores validados.</li>
+                    <li>Capital para marketing y operaciones iniciales.</li>
+                </ul>
+            </section>
+
+            <section class="block" id="block-vp">
+                <h2>Propuesta de Valor (VP)</h2>
+                <ul>
+                    <li>Plataforma tecnológica segura (web y móvil).</li>
+                    <li>Red confiable de proveedores validados.</li>
+                    <li>Servicio rápido, seguro y confiable.</li>
+                    <li>Integración de pagos y reservas.</li>
+                    <li>Atención personalizada y soporte 24/7.</li>
+                    <li>Contenido útil y comunidad digital que genera confianza.</li>
+                </ul>
+            </section>
+
+            <section class="block" id="block-cr">
+                <h2>Relaciones con Clientes (CR)</h2>
+                <ul>
+                    <li>Atención personalizada y soporte 24/7.</li>
+                    <li>Sistema de calificación y comentarios.</li>
+                    <li>Programas de fidelización y referidos.</li>
+                    <li>Seguimiento post-servicio para asegurar satisfacción.</li>
+                </ul>
+            </section>
+
+            <section class="block" id="block-c">
+                <h2>Canales (C)</h2>
+                <ul>
+                    <li>Aplicación móvil (principal medio de solicitud y pago).</li>
+                    <li>Página web informativa y de reservas.</li>
+                    <li>Redes sociales para promoción y captación de clientes.</li>
+                    <li>Publicidad digital segmentada en Google y Meta Ads.</li>
+                </ul>
+            </section>
+
+            <section class="block" id="block-cseg">
+                <h2>Segmentos de Clientes (CS)</h2>
+                <ul>
+                    <li>Personas que quieren ofrecer servicios domésticos para obtener ingresos extra.</li>
+                    <li>Personas que desean encontrar rápidamente a alguien que resuelva un problema doméstico.</li>
+                    <li>Usuarios que necesitan un servicio doméstico sin perder tiempo desplazándose a buscarlo.</li>
+                </ul>
+            </section>
+
+            <section class="block" id="block-cs">
+                <h2>Estructura de Costes (CS)</h2>
+                <ul>
+                    <li>Programador de software.</li>
+                    <li>Creador de UX para diseño de la app.</li>
+                    <li>Experto en Community Manager para construir y gestionar comunidad.</li>
+                    <li>Personal de marketing.</li>
+                </ul>
+            </section>
+
+            <section class="block" id="block-rs">
+                <h2>Fuentes de Ingresos (RS)</h2>
+                <ul>
+                    <li>Comisión por cada servicio solicitado a través de la plataforma.</li>
+                    <li>Tarifas por membresías premium con beneficios exclusivos.</li>
+                    <li>Publicidad interna para proveedores destacados.</li>
+                    <li>Cobro por servicios adicionales como seguros o pagos exprés.</li>
+                </ul>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            <p>Síguenos:</p>
+            <a id="link-instagram" href="" target="_blank">Instagram</a> | 
+            <a id="link-facebook" href="" target="_blank">Facebook</a>
+            <p>© 2024 SERVISHOME. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Este script aplica los enlaces definidos en la sección de ATENCIÓN
+        document.getElementById('link-instagram').href = INSTAGRAM_LINK;
+        document.getElementById('link-facebook').href = FACEBOOK_LINK;
+    </script>
+</body>
+</html>
